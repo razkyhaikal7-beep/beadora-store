@@ -1,66 +1,111 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Beadora — Flower Bouquet E-Commerce Web Application
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Beadora** merupakan aplikasi web *e-commerce* berbasis **Laravel** untuk katalog dan pemesanan buket bunga (*flower bouquets*). Aplikasi ini dirancang dengan antarmuka responsif menggunakan **Bootstrap 5**, dukungan autentikasi berbasis peran (*customer* dan *admin*), alur pemesanan hingga simulasi metode pembayaran serta konfirmasi pesanan, dan penjagaan konsistensi data transaksi pada basis data.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 1. Pelanggan (*Customer*)
+* **Registrasi & Login**: Pembuatan akun dan autentikasi pengguna dengan validasi email (`@gmail.com`) serta fitur *show/hide password* (*eye toggle*).
+* **Katalog & Pencarian/Filter Produk**: Menjelajahi pilihan buket bunga beserta kategori dan detail produk.
+* **Keranjang Belanja (*Cart*)**: Menambah produk, mengubah jumlah item, dan menghapus item sebelum *checkout*.
+* **Checkout & Simulasi Pembayaran**: Mengisi data pesanan, memilih metode pembayaran (`payment_method` seperti Transfer/QRIS), melihat ringkasan/instruksi pembayaran, serta melanjutkan konfirmasi pesanan (termasuk alur konfirmasi via WhatsApp).
+* **Riwayat / Bukti Pesanan**: Melihat status dan ringkasan pesanan yang telah dibuat.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 2. Admin (*Administrator*)
+* **Akses Terproteksi**: Pengalihan halaman dan pembatasan hak akses rute khusus admin melalui *middleware*.
+* **Manajemen Produk (CRUD)**: Menambah, melihat, memperbarui, dan menghapus data produk buket bunga termasuk unggah gambar.
+* **Manajemen Pesanan & Status**: Memantau pesanan masuk serta memperbarui status pembayaran/pesanan.
 
-## Learning Laravel
+### 3. Keamanan & Integritas Data
+* **Proteksi Form & Akses**: Penggunaan token `@csrf`, autentikasi sesi, serta pembatasan *role* di sisi *server*.
+* **Validasi Berlapis**: Validasi input di sisi antarmuka maupun *server* (termasuk aturan format email saat registrasi).
+* **Transaksi Basis Data**: Penggunaan transaksi database (`DB::beginTransaction()`) saat proses pemesanan agar penyimpanan data pesanan dan detailnya berjalan konsisten.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Teknologi yang Digunakan
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+* **Backend Framework**: Laravel (PHP)
+* **Frontend & UI**: Blade Template, HTML5, CSS3, JavaScript, Bootstrap 5, Bootstrap Icons
+* **Basis Data**: MySQL
+* **Local Development & Deployment**: Laragon / PHP & Composer (dengan opsi *tunneling* lokal seperti Ngrok saat pengujian/demo)
+* **Version Control**: Git & GitHub
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+## Persyaratan Sistem (*System Requirements*)
 
-### Premium Partners
+Untuk menjalankan proyek ini di lingkungan lokal:
+* **PHP**: Versi sesuai kebutuhan Laravel yang digunakan (disarankan PHP 8.1+ / sesuai konfigurasi lokal)
+* **Composer**: Untuk mengelola *dependency* PHP/Laravel
+* **Basis Data**: MySQL / MariaDB
+* **Web Server / Local Stack**: Laragon (atau Apache/Nginx + PHP CLI via `php artisan serve`)
+* **Browser**: Google Chrome, Microsoft Edge, atau browser modern lainnya
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+---
 
-## Contributing
+## Panduan Instalasi Projek
+Ikuti langkah-langkah untuk menjalankan
+1. **Clone repositori**
+   
+   ```bash
+   git clone https://github.com/razkyhaikal7-beep/beadora-store/
+   cd beadora-store
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+2. **Install dependensi PHP**
+   
+   ```bash
+   composer install
 
-## Code of Conduct
+3. **Konfigurasi environment**
+   
+   Salin file .env.example menjadi .env, lalu sesuaikan kredensial basis data (DB_DATABASE, DB_USERNAME, DB_PASSWORD):
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+5. **Migrasi & seeding basis data**
+   
+   Buat basis data kosong di MySQL, lalu jalankan migrasi (dan seeder bila tersedia):
+   ```bash
+   php artisan migrate
+   # php artisan db:seed
 
-## Security Vulnerabilities
+7. **Tautan penyimpanan file (storage link)**
+   
+   Jika gambar produk disimpan di storage/app/public:
+   ```bash
+   php artisan storage:link
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+9. **Jalankan aplikasi**
+    
+   Jalankan melalui Laragon atau perintah:
+   ```bash
+   php artisan serve
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Catatan Ruang Lingkup Proyek
+* Aplikasi dikembangkan sebagai prototype web e-commerce untuk keperluan akademik/pengembangan lokal dan menggunakan simulasi metode pembayaran serta alur konfirmasi pesanan (belum terhubung ke payment gateway produksi).
+
+* Pengujian berfokus pada fungsionalitas utama, alur transaksi, validasi, dan kesesuaian antarmuka/basis data.
+
+---
+
+## Tim Pengembang / Developer
+Repository: razkyhaikal7-beep/beadora-store
+
+Projek: Beadora — Flower Bouquet E-Commerce Web Application
+
+Framework: Laravel (PHP)
+
+Frontend & Styling: Blade Template, HTML5, CSS3, JavaScript, Bootstrap 5, Bootstrap Icons
+
+Database: MySQL
+
+---
+
+## Lisensi
+Project ini dibuat untuk keperluan akademik dan pembelajaran.

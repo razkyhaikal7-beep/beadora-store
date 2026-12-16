@@ -95,15 +95,12 @@ Ikuti langkah-langkah untuk menjalankan
 ---
 
 ## Tim Pengembang / Developer
-Repository: razkyhaikal7-beep/beadora-store
 
-Projek: Beadora — Flower Bouquet E-Commerce Web Application
-
-Framework: Laravel (PHP)
-
-Frontend & Styling: Blade Template, HTML5, CSS3, JavaScript, Bootstrap 5, Bootstrap Icons
-
-Database: MySQL
+- **Repository**: [razkyhaikal7-beep/beadora-store](https://github.com/razkyhaikal7-beep/beadora-store)
+- **Projek**: Beadora — Flower Bouquet E-Commerce Web Application
+- **Framework**: Laravel (PHP)
+- **Frontend & Styling**: Blade Template, HTML5, CSS3, JavaScript, Bootstrap 5, Bootstrap Icons
+- **Database**: MySQL
 
 ---
 

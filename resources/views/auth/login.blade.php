@@ -52,6 +52,24 @@
             box-shadow: 0 0 0 0.25rem rgba(214, 51, 132, 0.15);
             background-color: #fff;
         }
+        .input-group-text {
+            border-color: #dee2e6;
+        }
+        .btn-toggle-pass {
+            border: 1px solid #dee2e6;
+            border-left: 0;
+            background-color: #fafbfc;
+            color: #6c757d;
+            border-radius: 0 12px 12px 0;
+            padding: 0 14px;
+        }
+        .btn-toggle-pass:hover,
+        .btn-toggle-pass:focus {
+            color: #d63384;
+            background-color: #fff;
+            border-color: #d63384;
+            box-shadow: none;
+        }
     </style>
 </head>
 <body>
@@ -59,18 +77,24 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-5">
-                
+
                 <div class="text-center mb-4">
                     <h2 class="fw-bold mb-1"><span class="brand-pink">Be</span>adora</h2>
                     <p class="text-muted small">Masuk untuk melanjutkan belanja buket bunga spesialmu</p>
                 </div>
 
                 <div class="card auth-card p-4 p-md-5">
-                    
-                    <!-- Session Status -->
+
+                    <!-- Session Status / Success -->
                     @if (session('status'))
                         <div class="alert alert-success mb-4 rounded-4 small" role="alert">
                             {{ session('status') }}
+                        </div>
+                    @endif
+
+                    @if (session('success'))
+                        <div class="alert alert-success mb-4 rounded-4 small" role="alert">
+                            {{ session('success') }}
                         </div>
                     @endif
 
@@ -94,22 +118,27 @@
                             <label for="password" class="form-label small fw-bold text-muted">Password</label>
                             <div class="input-group">
                                 <span class="input-group-text bg-light border-end-0 rounded-start-4 ps-3"><i class="bi bi-lock text-muted"></i></span>
-                                <input id="password" type="password" name="password" required autocomplete="current-password" class="form-control border-start-0 rounded-end-4 @error('password') is-invalid @enderror" placeholder="••••••••">
+                                <input id="password" type="password" name="password" required autocomplete="current-password" class="form-control border-start-0 border-end-0 @error('password') is-invalid @enderror" placeholder="••••••••">
+                                <button type="button" class="btn btn-toggle-pass toggle-password" data-target="password" aria-label="Lihat password">
+                                    <i class="bi bi-eye"></i>
+                                </button>
                             </div>
                             @error('password')
                                 <div class="text-danger small mt-1">{{ $message }}</div>
                             @enderror
                         </div>
 
-                        <!-- Remember Me -->
+                        <!-- Remember Me & Forgot Password -->
                         <div class="d-flex justify-content-between align-items-center mb-4 small">
                             <div class="form-check">
                                 <input id="remember_me" type="checkbox" name="remember" class="form-check-input">
                                 <label for="remember_me" class="form-check-label text-muted">Ingat Saya</label>
                             </div>
-                            @if (Route::has('password.request'))
-                                <a href="{{ route('password.request') }}" class="text-decoration-none text-muted">Lupa password?</a>
-                            @endif
+                            <a href="{{ \Illuminate\Support\Facades\Route::has('password.request') ? route('password.request') : url('/forgot-password') }}"
+                               class="small text-decoration-none fw-semibold"
+                               style="color: #d63384;">
+                                Lupa password?
+                            </a>
                         </div>
 
                         <button type="submit" class="btn btn-pink w-100 shadow-sm mb-3">
@@ -131,5 +160,19 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.querySelectorAll('.toggle-password').forEach((button) => {
+            button.addEventListener('click', () => {
+                const input = document.getElementById(button.dataset.target);
+                const icon = button.querySelector('i');
+                if (!input || !icon) return;
+
+                const isHidden = input.type === 'password';
+                input.type = isHidden ? 'text' : 'password';
+                icon.classList.toggle('bi-eye', !isHidden);
+                icon.classList.toggle('bi-eye-slash', isHidden);
+            });
+        });
+    </script>
 </body>
 </html>

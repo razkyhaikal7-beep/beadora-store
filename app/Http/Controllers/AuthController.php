@@ -23,16 +23,34 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
-        $credentials = $request->only('email', 'password');
+        $credentials = [
+            'email' => strtolower(trim($request->email)),
+            'password' => $request->password,
+        ];
 
-        if (Auth::attempt($credentials)) {
+        $remember = $request->boolean('remember');
+
+        if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
-            return redirect()->intended('/dashboard');
+
+            // Hapus intended URL lama kalau sempat nyangkut ke /home
+            $intended = $request->session()->pull('url.intended');
+            if ($intended && !str_ends_with(parse_url($intended, PHP_URL_PATH) ?? '', '/home')) {
+                return redirect()->to($intended);
+            }
+
+            if (Auth::user()->role === 'admin') {
+                return redirect()->route('admin.dashboard');
+            }
+
+            return redirect()->route('dashboard');
         }
 
-        return back()->withErrors([
-            'email' => 'Email atau password salah!',
-        ]);
+        return back()
+            ->withInput($request->only('email', 'remember'))
+            ->withErrors([
+                'email' => 'Email atau password salah!',
+            ]);
     }
 
     // Tampilkan halaman register
@@ -51,13 +69,13 @@ class AuthController extends Controller
         ]);
 
         User::create([
-            'name' => $request->name,
-            'email' => $request->email,
+            'name' => trim($request->name),
+            'email' => strtolower(trim($request->email)),
             'password' => Hash::make($request->password),
             'role' => 'user',
         ]);
 
-        return redirect('/login')->with('success', 'Registrasi berhasil! Silakan login.');
+        return redirect()->route('login')->with('success', 'Registrasi berhasil! Silakan login.');
     }
 
     // Logout
@@ -66,6 +84,7 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect('/login');
+
+        return redirect()->route('login');
     }
 }

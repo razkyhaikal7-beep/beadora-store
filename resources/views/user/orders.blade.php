@@ -90,7 +90,7 @@
                             
                             <!-- Step 1: Diproses -->
                             <div class="col-4 position-relative" style="z-index: 2;">
-                                <div class="mx-auto rounded-circle d-flex align-items-center justify-content-center text-white fw-bold {{ in_array($order->status, ['processing', 'shipping', 'completed']) ? 'bg-pink' : 'bg-secondary' }}" style="width: 35px; height: 35px; background-color: {{ in_array($order->status, ['processing', 'shipping', 'completed']) ? '#d63384' : '#6c757d' }};">
+                                <div class="mx-auto rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="width: 35px; height: 35px; background-color: {{ in_array($order->status, ['processing', 'shipping', 'completed']) ? '#d63384' : '#6c757d' }};">
                                     <i class="bi bi-box-seam"></i>
                                 </div>
                                 <small class="d-block mt-2 fw-semibold text-dark">Diproses</small>
@@ -134,7 +134,82 @@
                                 </form>
                             @endif
 
-                            <a href="#" class="btn btn-outline-secondary btn-sm rounded-pill px-3">Detail</a>
+                            <button type="button"
+                                    class="btn btn-outline-secondary btn-sm rounded-pill px-3"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#orderDetailModal-{{ $order->id }}">
+                                Detail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal Detail Pesanan -->
+                <div class="modal fade" id="orderDetailModal-{{ $order->id }}" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-lg modal-dialog-centered">
+                        <div class="modal-content border-0 rounded-4">
+                            <div class="modal-header border-0 pb-0">
+                                <div>
+                                    <h5 class="modal-title fw-bold mb-0">{{ $order->invoice_number }}</h5>
+                                    <small class="text-muted">{{ $order->created_at->format('d M Y, H:i') }}</small>
+                                </div>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <div class="p-3 bg-light rounded-3 h-100">
+                                            <small class="text-muted d-block">Metode & Status Pembayaran</small>
+                                            <div class="fw-semibold text-dark">{{ $order->payment_method ?? '-' }}</div>
+                                            @php $isPaid = ($order->payment_status ?? 'unpaid') === 'paid'; @endphp
+                                            <span class="badge {{ $isPaid ? 'bg-success' : 'bg-warning text-dark' }} mt-1">
+                                                {{ $isPaid ? 'Lunas (Paid)' : 'Belum Lunas (Unpaid)' }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="p-3 bg-light rounded-3 h-100">
+                                            <small class="text-muted d-block">Alamat Pengiriman</small>
+                                            <div class="small text-dark" style="white-space: pre-line;">{{ $order->shipping_address ?? '-' }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="table table-sm align-middle mb-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Produk</th>
+                                                <th class="text-center">Qty</th>
+                                                <th class="text-end">Subtotal</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @forelse($order->items as $item)
+                                                <tr>
+                                                    <td>{{ $item->product->name ?? ($item->product_name ?? 'Produk') }}</td>
+                                                    <td class="text-center">{{ $item->quantity ?? 1 }}</td>
+                                                    <td class="text-end">
+                                                        Rp {{ number_format(($item->price ?? 0) * ($item->quantity ?? 1), 0, ',', '.') }}
+                                                    </td>
+                                                </tr>
+                                            @empty
+                                                <tr>
+                                                    <td colspan="3" class="text-center text-muted py-3">Detail item tidak tersedia.</td>
+                                                </tr>
+                                            @endforelse
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center border-top pt-3 mt-3">
+                                    <span class="fw-semibold text-muted">Total Pembayaran</span>
+                                    <h5 class="fw-bold text-dark mb-0">Rp {{ number_format($order->total_price, 0, ',', '.') }}</h5>
+                                </div>
+                            </div>
+                            <div class="modal-footer border-0 pt-0">
+                                <button type="button" class="btn btn-dark btn-sm rounded-pill px-4" data-bs-dismiss="modal">Tutup</button>
+                            </div>
                         </div>
                     </div>
                 </div>

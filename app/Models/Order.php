@@ -14,6 +14,7 @@ class Order extends Model
         'invoice_number',
         'total_price',
         'status',
+        'payment_status',
         'payment_method',
         'shipping_address',
     ];
